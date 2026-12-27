@@ -1,5 +1,5 @@
-import { ArrowUp, Mail } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './BrandIcons';
+import { ArrowUp, Mail, Phone } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from './BrandIcons';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 export function Footer() {
@@ -27,6 +27,24 @@ export function Footer() {
             className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
           >
             <Mail className="h-4 w-4" />
+          </a>
+
+          <a
+            href={personal.phoneHref}
+            aria-label={`Call ${personal.phoneDisplay}`}
+            className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 transition-colors hover:border-blue-400/40 hover:text-white"
+          >
+            <Phone className="h-4 w-4" />
+          </a>
+
+          <a
+            href={personal.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 transition-colors hover:border-emerald-400/50 hover:text-emerald-300"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
           </a>
 
           {personal.linkedinUrl && (

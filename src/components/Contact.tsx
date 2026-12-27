@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, Copy, Download, Mail, MapPin, Send } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './BrandIcons';
+import { Check, Copy, Download, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from './BrandIcons';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
 
@@ -54,6 +54,26 @@ export function Contact() {
                   <span>Send Email</span>
                 </a>
 
+                <a
+                  href={personal.phoneHref}
+                  aria-label={`Call Me at ${personal.phoneDisplay}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-blue-400/45 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                >
+                  <Phone className="h-4 w-4 text-blue-300" />
+                  <span>Call Me</span>
+                </a>
+
+                <a
+                  href={personal.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-5 py-3 text-sm font-medium text-emerald-200 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-emerald-400" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -95,6 +115,22 @@ export function Contact() {
                   <div className="text-xs font-medium text-slate-400">Professional Email</div>
                   <div className="truncate text-sm font-semibold text-white">
                     {personal.email}
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href={personal.phoneHref}
+                aria-label={`Call ${personal.phoneDisplay}`}
+                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#080b15]/80 p-4 transition-colors hover:border-emerald-400/40"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-medium text-slate-400">Phone &amp; WhatsApp</div>
+                  <div className="truncate text-sm font-semibold text-white">
+                    {personal.phoneDisplay}
                   </div>
                 </div>
               </a>
